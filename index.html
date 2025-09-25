@@ -180,9 +180,27 @@ function checkStep4() {
     document.getElementById('msg4').innerText="Correct code!";
     showStep('step5');
     stopTimer();
-    document.getElementById('totalTime').innerText = `Total time: ${document.getElementById("timer").textContent}`;
-  } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
+
+    const totalTime = document.getElementById("timer").textContent;
+    document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
+
+    // 🔑 Save duration per user in localStorage
+    const user = localStorage.getItem("loggedInUser");
+    if (user) {
+      const elapsedSeconds = Math.floor((Date.now() - startTime)/1000);
+      let scores = JSON.parse(localStorage.getItem("scores") || "{}");
+      scores[user] = {
+        time: totalTime,
+        seconds: elapsedSeconds
+      };
+      localStorage.setItem("scores", JSON.stringify(scores));
+    }
+
+  } else {
+    document.getElementById('msg4').innerText="Incorrect. Try again.";
+  }
 }
+
 </script>
 </body>
 </html>
