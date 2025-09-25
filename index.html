@@ -114,7 +114,34 @@
   <p>Containment initiated. Plant secure. Control pack unlocked.</p>
   <p id="totalTime"></p>
 </div>
+ <!-- Firebase App (core) SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<!-- Firebase Realtime Database SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
+<script>
+  // TODO: Replace with your Firebase config
+  const firebaseConfig = {
+
+  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
+
+  authDomain: "invente-f8a2d.firebaseapp.com",
+
+  projectId: "invente-f8a2d",
+
+  storageBucket: "invente-f8a2d.firebasestorage.app",
+
+  messagingSenderId: "168259467",
+
+  appId: "1:168259467:web:fc4cd31e3509587023c98e",
+
+  measurementId: "G-BXKJW5S9VE"
+
+};
+ // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+</script>
 <script>
 let startTime, timerInterval;
 
@@ -174,31 +201,8 @@ function checkStep3() {
   } else { document.getElementById('msg3').innerText="Wrong conversion."; }
 }
 
- <!-- Firebase App (core) SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<!-- Firebase Realtime Database SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-<script>
-  // TODO: Replace with your Firebase config
-  const firebaseConfig = {
-
-  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
-
-  authDomain: "invente-f8a2d.firebaseapp.com",
-
-  projectId: "invente-f8a2d",
-
-  storageBucket: "invente-f8a2d.firebasestorage.app",
-
-  messagingSenderId: "168259467",
-
-  appId: "1:168259467:web:fc4cd31e3509587023c98e",
-
-  measurementId: "G-BXKJW5S9VE"
-
-};
- function checkStep4() {
+function checkStep4() {
   let val = document.getElementById('ans4').value.trim();
   if(val === "1011") {
     document.getElementById('msg4').innerText = "Correct code!";
@@ -225,10 +229,7 @@ function checkStep3() {
 </script>
 
 
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-  const database = firebase.database();
-</script>
+  
 
 </body>
 </html>
