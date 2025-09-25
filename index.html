@@ -218,43 +218,24 @@ function checkStep4() {
     const totalTime = document.getElementById("timer").textContent;
     document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
 
-    // Save to Firebase under the logged-in user
+    // Push time to Firebase
     const userId = localStorage.getItem("loggedInUser");
     if(userId) {
-      database.ref('users/' + userId).set({
+      firebase.database().ref('users/' + userId).set({
         time: totalTime,
         timestamp: Date.now()
-      }).then(() => {
-        console.log("Time saved for user:", userId);
-      }).catch(err => console.error("Firebase error:", err));
+      });
     }
+
+    // Redirect after 5 seconds
+    setTimeout(() => {
+      localStorage.removeItem("loggedInUser"); // logout
+      window.location.href = "login.html";     // go back to login
+    }, 5000);
+
   } else {
     document.getElementById('msg4').innerText = "Incorrect. Try again.";
-    if (val === "1011") {
-  document.getElementById('msg4').innerText = "Correct code!";
-  showStep('step5');
-  stopTimer();
-
-  const totalTime = document.getElementById("timer").textContent;
-  document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
-
-  // Push time to Firebase
-  const userId = localStorage.getItem("loggedInUser");
-  if (userId) {
-    firebase.database().ref('leaderboard/' + userId).set({
-      time: totalTime,
-      timestamp: Date.now()
-    }).then(() => {
-      // ✅ Redirect only after saving score
-      setTimeout(() => {
-        firebase.auth().signOut().then(() => {
-          window.location.href = "login.html";
-        });
-      }, 5000); // 5 sec delay
-    });
   }
-} else {
-  document.getElementById('msg4').innerText = "Incorrect. Try again.";
 }
         
 
