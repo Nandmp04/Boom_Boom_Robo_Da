@@ -204,28 +204,25 @@ function checkStep3() {
 
 function checkStep4() {
   let val = document.getElementById('ans4').value.trim();
-  if(val === "1011") {
-    document.getElementById('msg4').innerText = "Correct code!";
-    showStep('step5');
-    stopTimer();
+    if(val==="1011") {
+      document.getElementById('msg4').innerText="Correct code!";
+      showStep('step5');
+      stopTimer();
 
-    const totalTime = document.getElementById("timer").textContent;
-    document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
+      const totalTime = document.getElementById("timer").textContent;
+      document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
 
-    // Save to Firebase under the logged-in user
-    const userId = localStorage.getItem("loggedInUser");
-    if(userId) {
-      database.ref('users/' + userId).set({
-        time: totalTime,
-        timestamp: Date.now()
-      }).then(() => {
-        console.log("Time saved for user:", userId);
-      }).catch(err => console.error("Firebase error:", err));
-    }
-  } else {
-    document.getElementById('msg4').innerText = "Incorrect. Try again.";
+      // Push time to Firebase
+      const userId = localStorage.getItem("loggedInUser");
+      if(userId) {
+        firebase.database().ref('leaderboard/' + userId).set({
+          time: totalTime,
+          timestamp: Date.now()
+        });
+      }
+
+    } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
   }
-}
 </script>
 
 
