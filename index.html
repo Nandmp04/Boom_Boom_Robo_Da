@@ -5,38 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ravenbrook Plant Lockdown</title>
 <style>
+  /* Basic reset */
   * { box-sizing: border-box; margin:0; padding:0; }
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg,#0f0f0f,#1a1a1a); color:#eee; text-align:center; padding:20px; overflow-x:hidden;}
-  h1 { font-size:2.5rem; margin-bottom:10px; animation: fadeIn 1s; }
-  h2 { font-size:1.8rem; margin-bottom:15px; animation: fadeIn 1s; }
-  p { font-size:1.1rem; margin:10px 0; }
-  input { padding:10px 12px; margin:10px; border-radius:6px; border:1px solid #555; background:#222; color:#eee; transition: all 0.3s; }
-  input:focus { border-color:#0ff; outline:none; box-shadow:0 0 8px #0ff; }
-  button { padding:10px 20px; margin:10px; border:none; border-radius:8px; background:#0ff; color:#111; font-weight:bold; cursor:pointer; transition: all 0.3s; }
-  button:hover { background:#0cc; transform:translateY(-2px); }
 
-  /* Step container with transitions */
-  .step { 
-    opacity:0; 
-    transform:translateY(20px); 
-    transition: opacity 0.5s ease, transform 0.5s ease; 
-    position:absolute; 
-    width:100%; 
-    left:0;
-    top:0;
-  }
-  .step.show { 
-    opacity:1; 
-    transform:translateY(0); 
-    position:relative; 
+  body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a); 
+    color: #eee; 
+    text-align: center; 
+    padding: 20px; 
   }
 
-  table { margin:20px auto; border-collapse: collapse; width:90%; max-width:500px; background:#222; border-radius:8px; overflow:hidden; }
+  h1 { font-size: 2.5rem; margin-bottom: 10px; animation: fadeIn 1s; }
+  h2 { font-size: 1.8rem; margin-bottom: 15px; animation: fadeIn 1s; }
+  p { font-size: 1.1rem; margin: 10px 0; }
+
+  input { padding: 10px 12px; margin: 10px; border-radius: 6px; border: 1px solid #555; background:#222; color:#eee; transition: all 0.3s; }
+  input:focus { border-color: #0ff; outline:none; box-shadow: 0 0 8px #0ff; }
+  button { padding: 10px 20px; margin: 10px; border:none; border-radius:8px; background:#0ff; color:#111; font-weight:bold; cursor:pointer; transition: all 0.3s; }
+  button:hover { background:#0cc; transform: translateY(-2px); }
+
+  .step { display: none; margin-top: 30px; opacity:0; transform: translateY(20px); transition: all 0.5s ease-in-out; }
+  .step.show { display:block; opacity:1; transform: translateY(0); }
+
+  table { margin: 20px auto; border-collapse: collapse; width: 90%; max-width:500px; background:#222; border-radius:8px; overflow:hidden; }
   th { background:#0ff; color:#111; padding:10px; font-size:1rem; }
   td { padding:8px 12px; }
-  tr:nth-child(even) { background:#1a1a1a; }
+  tr:nth-child(even) { background: #1a1a1a; }
 
-  #timerDiv { position:fixed; top:10px; right:20px; background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold; font-family:'Courier New', monospace; letter-spacing:1px; box-shadow:0 0 10px #0ff44a44; }
+  #timerDiv { 
+    position: fixed; top: 10px; right: 20px; 
+    background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold;
+    font-family: 'Courier New', monospace; letter-spacing:1px;
+    box-shadow:0 0 10px #0ff44a44;
+  }
+
   #msg1, #msg2, #msg3, #msg4 { margin-top:10px; font-weight:bold; transition: all 0.3s; }
 
   @keyframes fadeIn { from {opacity:0} to {opacity:1} }
@@ -103,7 +106,7 @@
 <script>
 let startTime, timerInterval;
 
-// Start timer
+// Start timer when page loads
 window.onload = () => { startTimer(); }
 
 function startTimer() {
@@ -120,34 +123,36 @@ function updateTimer() {
 
 function stopTimer() { clearInterval(timerInterval); }
 
-// Smooth step transitions
+// Helper to show next step with transition
 function showStep(nextId) {
   const steps = document.querySelectorAll('.step');
-  let currentStep;
-  steps.forEach(s => { if(s.classList.contains('show')) currentStep = s; s.classList.remove('show'); });
-
-  if(currentStep){
-    setTimeout(() => { document.getElementById(nextId).classList.add('show'); }, 500);
-  } else { document.getElementById(nextId).classList.add('show'); }
+  steps.forEach(s => s.classList.remove('show'));
+  document.getElementById(nextId).classList.add('show');
 }
 
-// Step verification
+// Step verification functions
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="TURBINE") { document.getElementById('msg1').innerText="Correct!"; showStep('step2'); } 
-  else { document.getElementById('msg1').innerText="Try again."; }
+  if(val==="TURBINE") { 
+    document.getElementById('msg1').innerText="Correct!"; 
+    showStep('step2');
+  } else { document.getElementById('msg1').innerText="Try again."; }
 }
 
 function checkStep2() {
   let val = document.getElementById('ans2').value.trim();
-  if(val==="2 3" || val==="2,3" || val==="2-3") { document.getElementById('msg2').innerText="Power restored!"; showStep('step3'); } 
-  else { document.getElementById('msg2').innerText="Incorrect sequence."; }
+  if(val==="2 3" || val==="2,3" || val==="2-3") { 
+    document.getElementById('msg2').innerText="Power restored!"; 
+    showStep('step3');
+  } else { document.getElementById('msg2').innerText="Incorrect sequence."; }
 }
 
 function checkStep3() {
   let val = document.getElementById('ans3').value.trim();
-  if(val==="100") { document.getElementById('msg3').innerText="Sensors calibrated!"; showStep('step4'); } 
-  else { document.getElementById('msg3').innerText="Wrong temperature."; }
+  if(val==="100") { 
+    document.getElementById('msg3').innerText="Sensors calibrated!"; 
+    showStep('step4');
+  } else { document.getElementById('msg3').innerText="Wrong temperature."; }
 }
 
 function checkStep4() {
