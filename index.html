@@ -230,29 +230,32 @@ function checkStep4() {
     }
   } else {
     document.getElementById('msg4').innerText = "Incorrect. Try again.";
-    if(val==="1011") {
-      document.getElementById('msg4').innerText="Correct code!";
-      showStep('step5');
-      stopTimer();
+    if (val === "1011") {
+  document.getElementById('msg4').innerText = "Correct code!";
+  showStep('step5');
+  stopTimer();
 
-      const totalTime = document.getElementById("timer").textContent;
-      document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
+  const totalTime = document.getElementById("timer").textContent;
+  document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
 
-      // Push time to Firebase
-      const userId = localStorage.getItem("loggedInUser");
-      if(userId) {
-        firebase.database().ref('leaderboard/' + userId).set({
-          time: totalTime,
-          timestamp: Date.now()
+  // Push time to Firebase
+  const userId = localStorage.getItem("loggedInUser");
+  if (userId) {
+    firebase.database().ref('leaderboard/' + userId).set({
+      time: totalTime,
+      timestamp: Date.now()
+    }).then(() => {
+      // ✅ Redirect only after saving score
+      setTimeout(() => {
+        firebase.auth().signOut().then(() => {
+          window.location.href = "login.html";
         });
-       
-      } 
-
-    } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
+      }, 5000); // 5 sec delay
+    });
   }
+} else {
+  document.getElementById('msg4').innerText = "Incorrect. Try again.";
 }
-
-    // Redirect to login.html after 5 seconds
         
 
 
