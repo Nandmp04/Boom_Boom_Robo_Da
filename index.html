@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ravenbrook IoT Plant Lockdown</title>
+<title>Ravenbrook Plant Lockdown</title>
 <style>
   * { box-sizing: border-box; margin:0; padding:0; }
   body { 
@@ -26,12 +26,7 @@
   th { background:#0ff; color:#111; padding:10px; font-size:1rem; }
   td { padding:8px 12px; }
   tr:nth-child(even) { background: #1a1a1a; }
-  #timerDiv { 
-    position: fixed; top: 10px; right: 20px; 
-    background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold;
-    font-family: 'Courier New', monospace; letter-spacing:1px;
-    box-shadow:0 0 10px #0ff44a44;
-  }
+  #timerDiv { position: fixed; top: 10px; right: 20px; background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold; font-family: 'Courier New', monospace; letter-spacing:1px; box-shadow:0 0 10px #0ff44a44; }
   #msg1, #msg2, #msg3, #msg4 { margin-top:10px; font-weight:bold; transition: all 0.3s; }
   @keyframes fadeIn { from {opacity:0} to {opacity:1} }
 </style>
@@ -40,14 +35,14 @@
 
 <div id="timerDiv">Time: <span id="timer">00:00</span></div>
 
-<h1>Ravenbrook IoT Plant Lockdown</h1>
-<p>Solve each IoT task sequentially to secure the plant.</p>
+<h1>Ravenbrook Plant Lockdown</h1>
+<p>Solve each step sequentially to secure the plant.</p>
 
 <!-- Step 1 -->
 <div id="step1" class="step show">
   <h2>Step 1: Decrypt the Access Key</h2>
-  <p>Scrambled code: <b>SNSROE</b></p>
-  <input type="text" id="ans1" placeholder="Enter IoT component">
+  <p>Scrambled code: <b>TURBNIE</b></p>
+  <input type="text" id="ans1" placeholder="Enter word">
   <button onclick="checkStep1()">Submit</button>
   <p id="msg1"></p>
 </div>
@@ -55,15 +50,18 @@
 <!-- Step 2 -->
 <div id="step2" class="step">
   <h2>Step 2: Restore Sensor Nodes</h2>
-  <p>Some sensor nodes are malfunctioning. Only nodes within safe voltage range can be activated to restore the network.</p>
-  <table>
-    <tr><th>Node</th><th>Voltage (V)</th><th>Safe?</th></tr>
-    <tr><td>1</td><td>4.8</td><td>✅</td></tr>
-    <tr><td>2</td><td>5.0</td><td>✅</td></tr>
-    <tr><td>3</td><td>4.9</td><td>✅</td></tr>
-    <tr><td>4</td><td>5.7</td><td>❌</td></tr>
+  <p>Some sensor nodes are reporting raw readings. Only nodes that meet all safety criteria can be activated to restore the network.</p>
+  <p><b>Hint:</b> A node is safe if:</p>
+  <ul style="list-style:none;">
+    <li>Voltage: 4.7 V ≤ V ≤ 5.1 V</li>
+    <li>Current: 0.8 A ≤ I ≤ 1.1 A</li>
+    <li>Power (V × I) ≤ 5 W</li>
+  </ul>
+  <table id="step2Table">
+    <tr><th>Node</th><th>Voltage (V)</th><th>Current (A)</th></tr>
+    <!-- Rows will be generated dynamically -->
   </table>
-  <p>Enter the correct node sequence (left to right) that can be safely activated. e.g., "1 2 3"</p>
+  <p>Enter the node sequence that can be safely activated (e.g., "2 3 4"):</p>
   <input type="text" id="ans2" placeholder="Enter node sequence">
   <button onclick="checkStep2()">Submit</button>
   <p id="msg2"></p>
@@ -72,8 +70,8 @@
 <!-- Step 3 -->
 <div id="step3" class="step">
   <h2>Step 3: Calibrate Sensors</h2>
-  <p>To calibrate the temperature sensor, enter the standard room temperature (°C).</p>
-  <input type="number" id="ans3" placeholder="Enter value in °C">
+  <p>At what temperature does water boil (°C)?</p>
+  <input type="number" id="ans3" placeholder="Enter temp in °C">
   <button onclick="checkStep3()">Submit</button>
   <p id="msg3"></p>
 </div>
@@ -81,15 +79,15 @@
 <!-- Step 4 -->
 <div id="step4" class="step">
   <h2>Step 4: Scan System</h2>
-  <p>Readings from IoT sensors (apply threshold logic yourself):</p>
+  <p>Readings (apply threshold logic yourself):</p>
   <table>
     <tr><th>Sensor</th><th>Reading</th><th>Threshold</th></tr>
-    <tr><td>Temperature Sensor</td><td>28 °C</td><td>≤ 25 °C</td></tr>
-    <tr><td>Current Sensor</td><td>7 A</td><td>≤ 10 A</td></tr>
-    <tr><td>Vibration Sensor</td><td>8 g</td><td>≤ 5 g</td></tr>
-    <tr><td>Pressure Sensor</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
+    <tr><td>Boiler Temp</td><td>92 °C</td><td>≤ 80 °C</td></tr>
+    <tr><td>Turbine Current</td><td>7 A</td><td>≤ 10 A</td></tr>
+    <tr><td>Pump Vibration</td><td>8 g</td><td>≤ 5 g</td></tr>
+    <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
   </table>
-  <p>Enter your 0/1 logic (Temp, Current, Vibration, Pressure):</p>
+  <p>Enter your 0/1 logic (Boiler, Turbine, Pump, Pipe):</p>
   <input type="text" id="ans4" placeholder="e.g., 1011">
   <button onclick="checkStep4()">Submit</button>
   <p id="msg4"></p>
@@ -98,61 +96,97 @@
 <!-- Step 5 -->
 <div id="step5" class="step">
   <h2>System Secured</h2>
-  <p>IoT network stabilized. All sensors operational. Control pack unlocked.</p>
+  <p>Containment initiated. Plant secure. Control pack unlocked.</p>
   <p id="totalTime"></p>
 </div>
 
 <script>
 let startTime, timerInterval;
-window.onload = () => { startTimer(); }
+let step2Readings = {}; // Will store randomized readings
 
+// Start timer
+window.onload = () => { 
+  startTimer(); 
+  generateStep2(); // randomize Step2 readings
+}
+
+// Timer functions
 function startTimer() {
   startTime = Date.now();
   timerInterval = setInterval(updateTimer, 1000);
 }
-
 function updateTimer() {
   const elapsed = Math.floor((Date.now() - startTime)/1000);
   const minutes = Math.floor(elapsed/60).toString().padStart(2,'0');
   const seconds = (elapsed%60).toString().padStart(2,'0');
   document.getElementById("timer").textContent = `${minutes}:${seconds}`;
 }
-
 function stopTimer() { clearInterval(timerInterval); }
 
+// Show next step with transition
 function showStep(nextId) {
   const steps = document.querySelectorAll('.step');
   steps.forEach(s => s.classList.remove('show'));
   document.getElementById(nextId).classList.add('show');
 }
 
+// Step 1
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="SENSOR") { 
+  if(val==="TURBINE") { 
     document.getElementById('msg1').innerText="Correct!"; 
     showStep('step2');
   } else { document.getElementById('msg1').innerText="Try again."; }
 }
 
-function checkStep2() {
-  let val = document.getElementById('ans2').value.trim();
-  if(val==="1 2 3" || val==="1,2,3" || val==="1-2-3") { 
-    document.getElementById('msg2').innerText="Sensor nodes activated!"; 
-    showStep('step3');
-  } else { document.getElementById('msg2').innerText="Incorrect. Analyze the readings carefully."; }
+// Step 2 randomization and table generation
+function generateStep2() {
+  const nodes = [1,2,3,4];
+  const table = document.getElementById('step2Table');
+  nodes.forEach(n => {
+    let V = (Math.random()*0.8 + 4.3).toFixed(1); // 4.3V to 5.1V
+    let I = (Math.random()*0.6 + 0.7).toFixed(1); // 0.7A to 1.3A
+    step2Readings[n] = {V: parseFloat(V), I: parseFloat(I)};
+    let row = table.insertRow();
+    row.insertCell(0).innerText = n;
+    row.insertCell(1).innerText = V;
+    row.insertCell(2).innerText = I;
+  });
 }
 
+// Step 2 check with Voltage, Current, Power
+function checkStep2() {
+  let input = document.getElementById('ans2').value.trim();
+  let nodes = input.split(/[\s,-]+/);
+  const safeNodes = [];
+  for(let n=1; n<=4; n++){
+    let r = step2Readings[n];
+    let P = r.V * r.I;
+    if(r.V >=4.7 && r.V <=5.1 && r.I>=0.8 && r.I<=1.1 && P <=5){
+      safeNodes.push(n.toString());
+    }
+  }
+  if(nodes.join('') === safeNodes.join('')){
+    document.getElementById('msg2').innerText="Sensor nodes activated!";
+    showStep('step3');
+  } else {
+    document.getElementById('msg2').innerText="Incorrect. Check voltage, current, and power carefully.";
+  }
+}
+
+// Step 3
 function checkStep3() {
   let val = document.getElementById('ans3').value.trim();
-  if(val==="25") { 
-    document.getElementById('msg3').innerText="Sensor calibrated!"; 
+  if(val==="100") { 
+    document.getElementById('msg3').innerText="Sensors calibrated!"; 
     showStep('step4');
-  } else { document.getElementById('msg3').innerText="Wrong value."; }
+  } else { document.getElementById('msg3').innerText="Wrong temperature."; }
 }
 
+// Step 4
 function checkStep4() {
   let val = document.getElementById('ans4').value.trim();
-  if(val==="1011") {
+  if(val==="1011"){
     document.getElementById('msg4').innerText="Correct code!";
     showStep('step5');
     stopTimer();
