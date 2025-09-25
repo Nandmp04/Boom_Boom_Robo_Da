@@ -21,31 +21,7 @@
     <div class="error" id="error"></div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<!-- Firebase Realtime Database SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
-<script>
-  const firebaseConfig = {
-
-  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
-
-  authDomain: "invente-f8a2d.firebaseapp.com",
-
-  projectId: "invente-f8a2d",
-
-  storageBucket: "invente-f8a2d.firebasestorage.app",
-
-  messagingSenderId: "168259467",
-
-  appId: "1:168259467:web:fc4cd31e3509587023c98e",
-
-  measurementId: "G-BXKJW5S9VE"
-
-};
-
-  firebase.initializeApp(firebaseConfig);
-
+  <script>
     const users = {
       "team01": "pass123",
       "team02": "iotrocks",
@@ -63,26 +39,19 @@
       const userId = document.getElementById("userid").value.trim();
       const password = document.getElementById("password").value.trim();
       const errorDiv = document.getElementById("error");
-    
-      firebase.database().ref('users/' + userId).get().then(snapshot => {
-        if (!snapshot.exists()) {
-          errorDiv.textContent = "Invalid User ID";
-          return;
-        }
-        const userData = snapshot.val();
-        if (userData.password !== password) {
-          errorDiv.textContent = "Invalid Password";
-          return;
-        }
-        if (userData.hasPlayed) {
-          errorDiv.textContent = "This team has already played!";
-          return;
-        }
-        
-        // Login successful
+
+      if (users[userId] && users[userId] === password) {
         localStorage.setItem("loggedInUser", userId);
+        window.location.href = "game.html";
         window.location.href = "index.html";
-      }).catch(err => console.error(err));
+      } else {
+        errorDiv.textContent = "Invalid User ID or Password";
+      }
+    }
+
+    if (localStorage.getItem("loggedInUser")) {
+      window.location.href = "game.html";
+      window.location.href = "index.html";
     }
   </script>
 </body>
