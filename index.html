@@ -11,9 +11,12 @@
     table { margin: 20px auto; border-collapse: collapse; }
     td, th { border: 1px solid #eee; padding: 8px 12px; }
     .hidden { display: none; }
+    #timerDiv { position: fixed; top: 10px; right: 20px; background:#222; color:#0ff; padding:10px; border-radius:8px; font-weight:bold; }
   </style>
 </head>
 <body>
+  <div id="timerDiv">⏰ Time: <span id="timer">00:00</span></div>
+
   <h1>⚡ Ravenbrook Plant Lockdown</h1>
   <p>Solve each step in sequence to secure the plant.</p>
 
@@ -55,7 +58,7 @@
       <tr><td>Pump Vibration</td><td>8 g</td><td>≤ 5 g</td></tr>
       <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
     </table>
-    <p>Enter your logic results (0 or 1 for each sensor):</p>
+    <p>Enter your logic results (0 or 1 for each sensor in order: Boiler, Turbine, Pump, Pipe):</p>
     <input type="text" id="ans4" placeholder="e.g., 1011">
     <button onclick="checkStep4()">Submit</button>
     <p id="msg4"></p>
@@ -65,52 +68,79 @@
   <div id="step5" class="step">
     <h2>System Secured ✅</h2>
     <p><b>Containment initiated. Plant secure. Control pack unlocked.</b></p>
+    <p id="totalTime"></p>
   </div>
 
-  <script>
-    function checkStep1() {
-      let val = document.getElementById('ans1').value.trim().toUpperCase();
-      if(val === "TURBINE") {
-        document.getElementById('msg1').innerText = "✔ Correct. Subsystem unlocked.";
-        document.getElementById('step1').style.display="none";
-        document.getElementById('step2').style.display="block";
-      } else {
-        document.getElementById('msg1').innerText = "❌ Try again.";
-      }
-    }
+<script>
+  let startTime, timerInterval;
 
-    function checkStep2() {
-      let val = document.getElementById('ans2').value.trim();
-      if(val === "2 3" || val === "2,3" || val === "2-3") {
-        document.getElementById('msg2').innerText = "✔ Power restored.";
-        document.getElementById('step2').style.display="none";
-        document.getElementById('step3').style.display="block";
-      } else {
-        document.getElementById('msg2').innerText = "❌ Incorrect sequence.";
-      }
-    }
+  // Start timer when Step 1 loads
+  window.onload = () => {
+    startTimer();
+  }
 
-    function checkStep3() {
-      let val = document.getElementById('ans3').value.trim();
-      if(val === "100") {
-        document.getElementById('msg3').innerText = "✔ Sensors calibrated.";
-        document.getElementById('step3').style.display="none";
-        document.getElementById('step4').style.display="block";
-      } else {
-        document.getElementById('msg3').innerText = "❌ Wrong temperature.";
-      }
-    }
+  function startTimer() {
+    startTime = Date.now();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
 
-    function checkStep4() {
-      let val = document.getElementById('ans4').value.trim();
-      if(val === "1011") {
-        document.getElementById('msg4').innerText = "✔ Correct code.";
-        document.getElementById('step4').style.display="none";
-        document.getElementById('step5').style.display="block";
-      } else {
-        document.getElementById('msg4').innerText = "❌ Incorrect code. Try again.";
-      }
+  function updateTimer() {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const minutes = Math.floor(elapsed/60).toString().padStart(2,'0');
+    const seconds = (elapsed % 60).toString().padStart(2,'0');
+    document.getElementById("timer").textContent = `${minutes}:${seconds}`;
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+  }
+
+  // Step logic
+  function checkStep1() {
+    let val = document.getElementById('ans1').value.trim().toUpperCase();
+    if(val === "TURBINE") {
+      document.getElementById('msg1').innerText = "✔ Correct. Subsystem unlocked.";
+      document.getElementById('step1').style.display="none";
+      document.getElementById('step2').style.display="block";
+    } else {
+      document.getElementById('msg1').innerText = "❌ Try again.";
     }
-  </script>
+  }
+
+  function checkStep2() {
+    let val = document.getElementById('ans2').value.trim();
+    if(val === "2 3" || val === "2,3" || val === "2-3") {
+      document.getElementById('msg2').innerText = "✔ Power restored.";
+      document.getElementById('step2').style.display="none";
+      document.getElementById('step3').style.display="block";
+    } else {
+      document.getElementById('msg2').innerText = "❌ Incorrect sequence.";
+    }
+  }
+
+  function checkStep3() {
+    let val = document.getElementById('ans3').value.trim();
+    if(val === "100") {
+      document.getElementById('msg3').innerText = "✔ Sensors calibrated.";
+      document.getElementById('step3').style.display="none";
+      document.getElementById('step4').style.display="block";
+    } else {
+      document.getElementById('msg3').innerText = "❌ Wrong temperature.";
+    }
+  }
+
+  function checkStep4() {
+    let val = document.getElementById('ans4').value.trim();
+    if(val === "1011") {
+      document.getElementById('msg4').innerText = "✔ Correct code.";
+      document.getElementById('step4').style.display="none";
+      document.getElementById('step5').style.display="block";
+      stopTimer();
+      document.getElementById('totalTime').innerText = `⏱ Total time taken: ${document.getElementById("timer").textContent}`;
+    } else {
+      document.getElementById('msg4').innerText = "❌ Incorrect code. Try again.";
+    }
+  }
+</script>
 </body>
 </html>
