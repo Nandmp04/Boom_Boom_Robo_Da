@@ -202,70 +202,52 @@ function checkStep3() {
 }
 
 
-<!-- Make sure you include Firebase v9 scripts in your HTML -->
-<script type="module">
-  // Import the functions you need from the SDK
- import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
- import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
-
-  // Your Firebase config
- const firebaseConfig = {
-
-  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
-
-  authDomain: "invente-f8a2d.firebaseapp.com",
-
-  projectId: "invente-f8a2d",
-
-  storageBucket: "invente-f8a2d.firebasestorage.app",
-
-  messagingSenderId: "168259467",
-
-  appId: "1:168259467:web:fc4cd31e3509587023c98e",
-
-  measurementId: "G-BXKJW5S9VE"
-
-};
-
-
-  // Initialize Firebase
- const app = initializeApp(firebaseConfig);
- const db = getDatabase(app);
-
-  // Step 4 function
 function checkStep4() {
-    let val = document.getElementById('ans4').value.trim();
-    if (val === "1011") {
-      document.getElementById('msg4').innerText = "Correct code!";
+  let val = document.getElementById('ans4').value.trim();
+  if(val === "1011") {
+    document.getElementById('msg4').innerText = "Correct code!";
+    showStep('step5');
+    stopTimer();
+
+    const totalTime = document.getElementById("timer").textContent;
+    document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
+
+    // Save to Firebase under the logged-in user
+    const userId = localStorage.getItem("loggedInUser");
+    if(userId) {
+      database.ref('users/' + userId).set({
+        time: totalTime,
+        timestamp: Date.now()
+      }).then(() => {
+        console.log("Time saved for user:", userId);
+      }).catch(err => console.error("Firebase error:", err));
+    }
+  } else {
+    document.getElementById('msg4').innerText = "Incorrect. Try again.";
+    if(val==="1011") {
+      document.getElementById('msg4').innerText="Correct code!";
       showStep('step5');
       stopTimer();
 
       const totalTime = document.getElementById("timer").textContent;
       document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
 
-      // Save to Firebase
+      // Push time to Firebase
       const userId = localStorage.getItem("loggedInUser");
-      if (userId) {
-        console.log("Saving leaderboard entry:", userId, totalTime);
-        set(ref(db, 'leaderboard/' + userId), {
+      if(userId) {
+        firebase.database().ref('leaderboard/' + userId).set({
           time: totalTime,
           timestamp: Date.now()
-        })
-        .then(() => console.log("Leaderboard updated successfully"))
-        .catch(err => console.error("Error updating leaderboard:", err));
+        });
       }
-    } else {
-      document.getElementById('msg4').innerText = "Incorrect. Try again.";
-    }
+
+    } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
   }
-
-  // Make the function global so your button can access it
-  window.checkStep4 = checkStep4;
-
+}
 </script>
 
 
-  
+
 
 </body>
 </html>
