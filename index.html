@@ -250,16 +250,7 @@ function checkStep4() {
     } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
   }
 }
-  setTimeout(() => {
-      localStorage.removeItem("loggedInUser");
-      alert("You have completed the challenge! Logging out...");
-      window.location.href = "login.html";
-    }, 5000);
-
-  } else {
-    document.getElementById('msg4').innerText = "Incorrect. Try again.";
-  }
-}
+  
 </script>
 
 
