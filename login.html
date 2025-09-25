@@ -36,21 +36,30 @@
     };
 
     function login() {
-      const userId = document.getElementById("userid").value.trim();
-      const password = document.getElementById("password").value.trim();
-      const errorDiv = document.getElementById("error");
+      firebase.database().ref('users/' + userId).once('value')
+    .then(snapshot => {
+      const data = snapshot.val();
+      if (data && data.loggedIn) {
+        errorDiv.textContent = "This team is already logged in!";
+      } else {
+        // Mark as logged in
+        firebase.database().ref('users/' + userId).update({ loggedIn: true });
 
-      if (users[userId] && users[userId] === password) {
+        // Save in localStorage and proceed
         localStorage.setItem("loggedInUser", userId);
         window.location.href = "index.html";
-      } else {
-        errorDiv.textContent = "Invalid User ID or Password";
       }
-    }
+    })
+    .catch(err => {
+      console.error(err);
+      errorDiv.textContent = "Error checking login. Try again.";
+    });
+}
 
-    if (localStorage.getItem("loggedInUser")) {
-      window.location.href = "index.html";
-    }
+// Auto redirect if already logged in
+if (localStorage.getItem("loggedInUser")) {
+  window.location.href = "index.html";
+}
   </script>
 </body>
 </html>
