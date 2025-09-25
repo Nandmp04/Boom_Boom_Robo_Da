@@ -34,6 +34,32 @@
       "team09": "edgeAI",
       "team10": "finalStep"
     };
+    // Firebase App (core) SDK
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+
+  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
+
+  authDomain: "invente-f8a2d.firebaseapp.com",
+
+  projectId: "invente-f8a2d",
+
+  storageBucket: "invente-f8a2d.firebasestorage.app",
+
+  messagingSenderId: "168259467",
+
+  appId: "1:168259467:web:fc4cd31e3509587023c98e",
+
+  measurementId: "G-BXKJW5S9VE"
+
+};
+
+
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
 
     function login() {
       firebase.database().ref('users/' + userId).once('value')
