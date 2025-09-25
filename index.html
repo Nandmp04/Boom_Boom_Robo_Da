@@ -173,42 +173,16 @@ function checkStep3() {
     showStep('step4');
   } else { document.getElementById('msg3').innerText="Wrong conversion."; }
 }
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
-<script>
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-
-  function saveScore(user, totalTime, elapsedSeconds) {
-    firebase.database().ref("scores/" + user).set({
-      time: totalTime,
-      seconds: elapsedSeconds,
-      finishedAt: new Date().toISOString()
-    });
-  }
- function checkStep4() {
-    let val = document.getElementById('ans4').value.trim();
-    if(val==="1011") {
-      document.getElementById('msg4').innerText="Correct code!";
-      showStep('step5');
-      stopTimer();
-
-      const totalTime = document.getElementById("timer").textContent;
-      document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
-
-      const user = localStorage.getItem("loggedInUser");
-      if (user) {
-        const elapsedSeconds = Math.floor((Date.now() - startTime)/1000);
-        saveScore(user, totalTime, elapsedSeconds);
-      }
-    } else {
-      document.getElementById('msg4').innerText="Incorrect. Try again.";
-    }
-  }
-</script>
-
+function checkStep4() {
+  let val = document.getElementById('ans4').value.trim();
+  if(val==="1011") {
+    document.getElementById('msg4').innerText="Correct code!";
+    showStep('step5');
+    stopTimer();
+    document.getElementById('totalTime').innerText = `Total time: ${document.getElementById("timer").textContent}`;
+  } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
+}
 </script>
 </body>
 </html>
