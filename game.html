@@ -6,6 +6,7 @@
 <title>Ravenbrook Plant Lockdown</title>
 <style>
   * { box-sizing: border-box; margin:0; padding:0; }
+
   body { 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     background: linear-gradient(135deg, #0f0f0f, #1a1a1a); 
@@ -13,26 +14,42 @@
     text-align: center; 
     padding: 20px; 
   }
+
+  #logout { position: fixed; top: 10px; left: 20px; background:#ff6b6b; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; }
+  #logout:hover { background:#d64545; }
+
   h1 { font-size: 2.5rem; margin-bottom: 10px; animation: fadeIn 1s; }
   h2 { font-size: 1.8rem; margin-bottom: 15px; animation: fadeIn 1s; }
   p { font-size: 1.1rem; margin: 10px 0; }
+
   input { padding: 10px 12px; margin: 10px; border-radius: 6px; border: 1px solid #555; background:#222; color:#eee; transition: all 0.3s; }
   input:focus { border-color: #0ff; outline:none; box-shadow: 0 0 8px #0ff; }
   button { padding: 10px 20px; margin: 10px; border:none; border-radius:8px; background:#0ff; color:#111; font-weight:bold; cursor:pointer; transition: all 0.3s; }
   button:hover { background:#0cc; transform: translateY(-2px); }
+
   .step { display: none; margin-top: 30px; opacity:0; transform: translateY(20px); transition: all 0.5s ease-in-out; }
   .step.show { display:block; opacity:1; transform: translateY(0); }
+
   table { margin: 20px auto; border-collapse: collapse; width: 90%; max-width:500px; background:#222; border-radius:8px; overflow:hidden; }
   th { background:#0ff; color:#111; padding:10px; font-size:1rem; }
   td { padding:8px 12px; }
   tr:nth-child(even) { background: #1a1a1a; }
-  #timerDiv { position: fixed; top: 10px; right: 20px; background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold; font-family: 'Courier New', monospace; letter-spacing:1px; box-shadow:0 0 10px #0ff44a44; }
+
+  #timerDiv { 
+    position: fixed; top: 10px; right: 20px; 
+    background:#111; color:#0ff; padding:10px 15px; border-radius:8px; font-weight:bold;
+    font-family: 'Courier New', monospace; letter-spacing:1px;
+    box-shadow:0 0 10px #0ff44a44;
+  }
+
   #msg1, #msg2, #msg3, #msg4 { margin-top:10px; font-weight:bold; transition: all 0.3s; }
+
   @keyframes fadeIn { from {opacity:0} to {opacity:1} }
 </style>
 </head>
 <body>
 
+<button id="logout" onclick="logout()">Logout</button>
 <div id="timerDiv">Time: <span id="timer">00:00</span></div>
 
 <h1>Ravenbrook Plant Lockdown</h1>
@@ -41,7 +58,7 @@
 <!-- Step 1 -->
 <div id="step1" class="step show">
   <h2>Step 1: Decrypt the Access Key</h2>
-  <p>Scrambled code: <b>TUAACTOR</b></p>
+  <p>Scrambled code: <b>TURBNIE</b></p>
   <input type="text" id="ans1" placeholder="Enter word">
   <button onclick="checkStep1()">Submit</button>
   <p id="msg1"></p>
@@ -49,20 +66,17 @@
 
 <!-- Step 2 -->
 <div id="step2" class="step">
-  <h2>Step 2: Restore Sensor Nodes</h2>
-  <p>Some sensor nodes are reporting raw readings. Only nodes that meet all safety criteria can be activated to restore the network.</p>
-  <p><b>Hint:</b> A node is safe if:</p>
-  <ul style="list-style:none;">
-    <li>Voltage: 4.7 V ≤ V ≤ 5.1 V</li>
-    <li>Current: 0.8 A ≤ I ≤ 1.1 A</li>
-    <li>Power≤ 5 W</li>
-  </ul>
-  <table id="step2Table">
+  <h2>Step 2: Restore Power Channels</h2>
+  <p>Readings detected from actuator nodes:</p>
+  <table>
     <tr><th>Node</th><th>Voltage (V)</th><th>Current (A)</th></tr>
-    <!-- Rows will be generated dynamically -->
+    <tr><td>A</td><td>4.8</td><td>1.2</td></tr>
+    <tr><td>B</td><td>3.0</td><td>1.0</td></tr>
+    <tr><td>C</td><td>2.5</td><td>2.0</td></tr>
   </table>
-  <p>Enter the node sequence that can be safely activated (e.g., "2 3 4"):</p>
-  <input type="text" id="ans2" placeholder="Enter node sequence">
+  <p>Rule: A node is <b>safe</b> only if Voltage ≥ 3V <u>and</u> Power (V×I) ≤ 5W.</p>
+  <p>Which nodes are safe? Enter them like: <b>A B</b></p>
+  <input type="text" id="ans2" placeholder="Enter safe nodes">
   <button onclick="checkStep2()">Submit</button>
   <p id="msg2"></p>
 </div>
@@ -70,13 +84,11 @@
 <!-- Step 3 -->
 <div id="step3" class="step">
   <h2>Step 3: Calibrate Sensors</h2>
-  <p>A temperature sensor reports 25°C in a room. Its datasheet specifies an accuracy of ±2°C.</p>
-  <p>Enter the minimum and maximum actual temperature separated by a comma:</p>
-  <input type="text" id="ans3" placeholder="Enter min,max">
+  <p>A temperature sensor reports <b>212 °F</b>. Convert this reading into Celsius (round to nearest integer).</p>
+  <input type="number" id="ans3" placeholder="Enter temp in °C">
   <button onclick="checkStep3()">Submit</button>
   <p id="msg3"></p>
 </div>
-
 
 <!-- Step 4 -->
 <div id="step4" class="step">
@@ -85,12 +97,12 @@
   <table>
     <tr><th>Sensor</th><th>Reading</th><th>Threshold</th></tr>
     <tr><td>Boiler Temp</td><td>92 °C</td><td>≤ 80 °C</td></tr>
-    <tr><td>Turbine Current</td><td>7 A</td><td>≤ 10 A</td></tr>
+    <tr><td>Actuator Current</td><td>7 A</td><td>≤ 10 A</td></tr>
     <tr><td>Pump Vibration</td><td>8 g</td><td>≤ 5 g</td></tr>
     <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
   </table>
-  <p>Enter your 0/1 logic (Boiler, Turbine, Pump, Pipe):</p>
-  <input type="text" id="ans4" placeholder="e.g., 1001">
+  <p>Enter your 0/1 logic (Boiler, Actuator, Pump, Pipe):</p>
+  <input type="text" id="ans4" placeholder="e.g., 1011">
   <button onclick="checkStep4()">Submit</button>
   <p id="msg4"></p>
 </div>
@@ -104,96 +116,65 @@
 
 <script>
 let startTime, timerInterval;
-let step2Readings = {}; // Will store randomized readings
 
-// Start timer
-window.onload = () => { 
-  startTimer(); 
-  generateStep2(); // randomize Step2 readings
+if (!localStorage.getItem("loggedInUser")) {
+  window.location.href = "login.html";
 }
 
-// Timer functions
+window.onload = () => { startTimer(); }
+
+function logout() {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "login.html";
+}
+
 function startTimer() {
   startTime = Date.now();
   timerInterval = setInterval(updateTimer, 1000);
 }
+
 function updateTimer() {
   const elapsed = Math.floor((Date.now() - startTime)/1000);
   const minutes = Math.floor(elapsed/60).toString().padStart(2,'0');
   const seconds = (elapsed%60).toString().padStart(2,'0');
   document.getElementById("timer").textContent = `${minutes}:${seconds}`;
 }
+
 function stopTimer() { clearInterval(timerInterval); }
 
-// Show next step with transition
 function showStep(nextId) {
   const steps = document.querySelectorAll('.step');
   steps.forEach(s => s.classList.remove('show'));
   document.getElementById(nextId).classList.add('show');
 }
 
-// Step 1
-// Step 1
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="ACTUATOR") { 
+  if(val==="TURBINE") { 
     document.getElementById('msg1').innerText="Correct!"; 
     showStep('step2');
   } else { document.getElementById('msg1').innerText="Try again."; }
 }
 
-
-// Step 2 randomization and table generation
-function generateStep2() {
-  const nodes = [1,2,3,4];
-  const table = document.getElementById('step2Table');
-  nodes.forEach(n => {
-    let V = (Math.random()*0.8 + 4.3).toFixed(1); // 4.3V to 5.1V
-    let I = (Math.random()*0.6 + 0.7).toFixed(1); // 0.7A to 1.3A
-    step2Readings[n] = {V: parseFloat(V), I: parseFloat(I)};
-    let row = table.insertRow();
-    row.insertCell(0).innerText = n;
-    row.insertCell(1).innerText = V;
-    row.insertCell(2).innerText = I;
-  });
-}
-
-// Step 2 check with Voltage, Current, Power
 function checkStep2() {
-  let input = document.getElementById('ans2').value.trim();
-  let nodes = input.split(/[\s,-]+/);
-  const safeNodes = [];
-  for(let n=1; n<=4; n++){
-    let r = step2Readings[n];
-    let P = r.V * r.I;
-    if(r.V >=4.7 && r.V <=5.1 && r.I>=0.8 && r.I<=1.1 && P <=5){
-      safeNodes.push(n.toString());
-    }
-  }
-  if(nodes.join('') === safeNodes.join('')){
-    document.getElementById('msg2').innerText="Sensor nodes activated!";
+  let val = document.getElementById('ans2').value.trim().toUpperCase();
+  if(val==="B" || val==="NODE B" || val==="B ONLY") { 
+    document.getElementById('msg2').innerText="Power channels stable!"; 
     showStep('step3');
-  } else {
-    document.getElementById('msg2').innerText="Incorrect. Check voltage, current, and power carefully.";
-  }
+  } else { document.getElementById('msg2').innerText="Incorrect. Check voltage & power."; }
 }
 
-// Step 3
 function checkStep3() {
   let val = document.getElementById('ans3').value.trim();
-  if(val==="23,27") { 
+  if(val==="100") { 
     document.getElementById('msg3').innerText="Sensors calibrated!"; 
     showStep('step4');
-  } else { 
-    document.getElementById('msg3').innerText="Incorrect. Calculate based on ±2°C accuracy."; 
-  }
+  } else { document.getElementById('msg3').innerText="Wrong conversion."; }
 }
 
-
-// Step 4
 function checkStep4() {
   let val = document.getElementById('ans4').value.trim();
-  if(val==="1011"){
+  if(val==="1011") {
     document.getElementById('msg4').innerText="Correct code!";
     showStep('step5');
     stopTimer();
