@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b132b; color:#fff; padding:20px; }
+    table { border-collapse: collapse; width: 100%; margin-top:20px; }
+    th, td { border:1px solid #444; padding:10px; text-align:center; }
+    th { background:#5bc0be; color:#111; }
+    tr:nth-child(even) { background:#1c2541; }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+  <p>Game completion times (live):</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>Total Time</th>
+        <th>Raw Seconds</th>
+        <th>Finished At</th>
+      </tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script>
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    function loadResults() {
+      const tbody = document.getElementById("results");
+      db.ref("scores").on("value", snapshot => {
+        tbody.innerHTML = "";
+        const data = snapshot.val();
+        if (!data) return;
+
+        for (const team in data) {
+          const { time, seconds, finishedAt } = data[team];
+          const row = `
+            <tr>
+              <td>${team}</td>
+              <td>${time}</td>
+              <td>${seconds}</td>
+              <td>${finishedAt}</td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        }
+      });
+    }
+
+    loadResults();
+  </script>
+</body>
+</html>
