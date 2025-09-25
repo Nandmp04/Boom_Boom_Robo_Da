@@ -55,7 +55,7 @@
   <ul style="list-style:none;">
     <li>Voltage: 4.7 V ≤ V ≤ 5.1 V</li>
     <li>Current: 0.8 A ≤ I ≤ 1.1 A</li>
-    <li>Power (V × I) ≤ 5 W</li>
+    <li>Power≤ 5 W</li>
   </ul>
   <table id="step2Table">
     <tr><th>Node</th><th>Voltage (V)</th><th>Current (A)</th></tr>
@@ -71,7 +71,7 @@
 <div id="step3" class="step">
   <h2>Step 3: Calibrate Sensors</h2>
   <p>A temperature sensor reports 25°C in a room. Its datasheet specifies an accuracy of ±2°C.</p>
-  <p>Enter the minimum and maximum actual temperature separated by a comma (e.g., 23,27):</p>
+  <p>Enter the minimum and maximum actual temperature separated by a comma:</p>
   <input type="text" id="ans3" placeholder="Enter min,max">
   <button onclick="checkStep3()">Submit</button>
   <p id="msg3"></p>
@@ -90,7 +90,7 @@
     <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
   </table>
   <p>Enter your 0/1 logic (Boiler, Turbine, Pump, Pipe):</p>
-  <input type="text" id="ans4" placeholder="e.g., 1011">
+  <input type="text" id="ans4" placeholder="e.g., 1001">
   <button onclick="checkStep4()">Submit</button>
   <p id="msg4"></p>
 </div>
