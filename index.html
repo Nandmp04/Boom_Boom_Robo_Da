@@ -202,27 +202,57 @@ function checkStep3() {
 }
 
 
-function checkStep4() {
-  let val = document.getElementById('ans4').value.trim();
-    if(val==="1011") {
-      document.getElementById('msg4').innerText="Correct code!";
+<!-- Make sure you include Firebase v9 scripts in your HTML -->
+<script type="module">
+  // Import the functions you need from the SDK
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Step 4 function
+  function checkStep4() {
+    let val = document.getElementById('ans4').value.trim();
+    if (val === "1011") {
+      document.getElementById('msg4').innerText = "Correct code!";
       showStep('step5');
       stopTimer();
 
       const totalTime = document.getElementById("timer").textContent;
       document.getElementById('totalTime').innerText = `Total time: ${totalTime}`;
 
-      // Push time to Firebase
+      // Save to Firebase
       const userId = localStorage.getItem("loggedInUser");
-      if(userId) {
-        firebase.database().ref('leaderboard/' + userId).set({
+      if (userId) {
+        console.log("Saving leaderboard entry:", userId, totalTime);
+        set(ref(db, 'leaderboard/' + userId), {
           time: totalTime,
           timestamp: Date.now()
-        });
+        })
+        .then(() => console.log("Leaderboard updated successfully"))
+        .catch(err => console.error("Error updating leaderboard:", err));
       }
-
-    } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
+    } else {
+      document.getElementById('msg4').innerText = "Incorrect. Try again.";
+    }
   }
+
+  // Make the function global so your button can access it
+  window.checkStep4 = checkStep4;
+
 </script>
 
 
