@@ -205,11 +205,11 @@ function checkStep3() {
 <!-- Make sure you include Firebase v9 scripts in your HTML -->
 <script type="module">
   // Import the functions you need from the SDK
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
-  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+ import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
 
   // Your Firebase config
-  const firebaseConfig = {
+ const firebaseConfig = {
 
   apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
 
@@ -229,11 +229,11 @@ function checkStep3() {
 
 
   // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+ const app = initializeApp(firebaseConfig);
+ const db = getDatabase(app);
 
   // Step 4 function
-  function checkStep4() {
+function checkStep4() {
     let val = document.getElementById('ans4').value.trim();
     if (val === "1011") {
       document.getElementById('msg4').innerText = "Correct code!";
