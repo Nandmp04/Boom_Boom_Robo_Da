@@ -181,11 +181,14 @@ function checkStep2() {
 // Step 3
 function checkStep3() {
   let val = document.getElementById('ans3').value.trim();
-  if(val==="100") { 
+  if(val==="23,27") { 
     document.getElementById('msg3').innerText="Sensors calibrated!"; 
     showStep('step4');
-  } else { document.getElementById('msg3').innerText="Wrong temperature."; }
+  } else { 
+    document.getElementById('msg3').innerText="Incorrect. Calculate based on ±2°C accuracy."; 
+  }
 }
+
 
 // Step 4
 function checkStep4() {
