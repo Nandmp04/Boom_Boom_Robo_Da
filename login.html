@@ -42,14 +42,14 @@
 
       if (users[userId] && users[userId] === password) {
         localStorage.setItem("loggedInUser", userId);
-        window.location.href = "game.html";
+        window.location.href = "index.html";
       } else {
         errorDiv.textContent = "Invalid User ID or Password";
       }
     }
 
     if (localStorage.getItem("loggedInUser")) {
-      window.location.href = "game.html";
+      window.location.href = "index.html";
     }
   </script>
 </body>
