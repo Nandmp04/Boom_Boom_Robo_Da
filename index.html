@@ -131,13 +131,15 @@ function showStep(nextId) {
 }
 
 // Step 1
+// Step 1
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="TURBINE") { 
+  if(val==="ACTUATOR") { 
     document.getElementById('msg1').innerText="Correct!"; 
     showStep('step2');
   } else { document.getElementById('msg1').innerText="Try again."; }
 }
+
 
 // Step 2 randomization and table generation
 function generateStep2() {
