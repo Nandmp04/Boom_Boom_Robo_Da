@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Team Login</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0b132b; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .login-box { background: #1c2541; padding: 30px; border-radius: 10px; width: 300px; text-align: center; }
+    input { width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; }
+    button { padding: 10px 20px; background: #5bc0be; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #3aafa9; }
+    .error { color: #ff6b6b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Team Login</h2>
+    <input type="text" id="userid" placeholder="User ID">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <script>
+    const users = {
+      "team01": "pass123",
+      "team02": "iotrocks",
+      "team03": "sensor2025",
+      "team04": "actuatorX",
+      "team05": "voltCheck",
+      "team06": "smartIoT",
+      "team07": "gridHack",
+      "team08": "nodeLogic",
+      "team09": "edgeAI",
+      "team10": "finalStep"
+    };
+
+    function login() {
+      const userId = document.getElementById("userid").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("error");
+
+      if (users[userId] && users[userId] === password) {
+        localStorage.setItem("loggedInUser", userId);
+        window.location.href = "game.html";
+      } else {
+        errorDiv.textContent = "Invalid User ID or Password";
+      }
+    }
+
+    // Auto redirect if already logged in
+    if (localStorage.getItem("loggedInUser")) {
+      window.location.href = "game.html";
+    }
+  </script>
+</body>
+</html>
