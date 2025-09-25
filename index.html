@@ -25,6 +25,9 @@
   button { padding: 10px 20px; margin: 10px; border:none; border-radius:8px; background:#0ff; color:#111; font-weight:bold; cursor:pointer; transition: all 0.3s; }
   button:hover { background:#0cc; transform: translateY(-2px); }
 
+  .step { display: none; margin-top: 30px; opacity:0; transform: translateY(20px); transition: all 0.5s ease-in-out; }
+  .step.show { display:block; opacity:1; transform: translateY(0); }
+
   table { margin: 20px auto; border-collapse: collapse; width: 90%; max-width:500px; background:#222; border-radius:8px; overflow:hidden; }
   th { background:#0ff; color:#111; padding:10px; font-size:1rem; }
   td { padding:8px 12px; }
@@ -38,25 +41,6 @@
   }
 
   #msg1, #msg2, #msg3, #msg4 { margin-top:10px; font-weight:bold; transition: all 0.3s; }
-
-  /* Step transitions */
-  .step {
-    display: none;
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
-  .step.show {
-    display: block;
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .step.hide {
-    opacity: 0;
-    transform: translateY(-30px) scale(0.95);
-  }
 
   @keyframes fadeIn { from {opacity:0} to {opacity:1} }
 </style>
@@ -139,20 +123,11 @@ function updateTimer() {
 
 function stopTimer() { clearInterval(timerInterval); }
 
-// Enhanced step transition function
+// Helper to show next step with transition
 function showStep(nextId) {
-  const current = document.querySelector('.step.show');
-  const next = document.getElementById(nextId);
-
-  if(current) {
-    current.classList.add('hide'); // Animate exit
-    setTimeout(() => {
-      current.classList.remove('show', 'hide'); // Hide previous step
-      next.classList.add('show'); // Animate next step in
-    }, 600); // Match transition duration
-  } else {
-    next.classList.add('show'); // First step
-  }
+  const steps = document.querySelectorAll('.step');
+  steps.forEach(s => s.classList.remove('show'));
+  document.getElementById(nextId).classList.add('show');
 }
 
 // Step verification functions
@@ -186,4 +161,9 @@ function checkStep4() {
     document.getElementById('msg4').innerText="Correct code!";
     showStep('step5');
     stopTimer();
-    document.getElementById('totalTime').innerText = `Total time: ${document.getElementById("tim
+    document.getElementById('totalTime').innerText = `Total time: ${document.getElementById("timer").textContent}`;
+  } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
+}
+</script>
+</body>
+</html>
