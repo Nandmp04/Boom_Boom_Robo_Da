@@ -41,7 +41,7 @@
 <!-- Step 1 -->
 <div id="step1" class="step show">
   <h2>Step 1: Decrypt the Access Key</h2>
-  <p>Scrambled code: <b>TURBNIE</b></p>
+  <p>Scrambled code: <b>TUAACTOR</b></p>
   <input type="text" id="ans1" placeholder="Enter word">
   <button onclick="checkStep1()">Submit</button>
   <p id="msg1"></p>
@@ -50,18 +50,16 @@
 <!-- Step 2 -->
 <div id="step2" class="step">
   <h2>Step 2: Restore Sensor Nodes</h2>
-  <p>Some sensor nodes are reporting raw readings. Only nodes that meet all safety criteria can be activated to restore the network.</p>
-  <p><b>Hint:</b> A node is safe if:</p>
+  <p>Some sensor nodes report raw readings. Only nodes meeting all safety criteria can be activated:</p>
   <ul style="list-style:none;">
     <li>Voltage: 4.7 V ≤ V ≤ 5.1 V</li>
     <li>Current: 0.8 A ≤ I ≤ 1.1 A</li>
-    <li>Power ≤ 5 W</li>
+    <li>Power (V × I) ≤ 5 W</li>
   </ul>
   <table id="step2Table">
     <tr><th>Node</th><th>Voltage (V)</th><th>Current (A)</th></tr>
-    <!-- Rows will be generated dynamically -->
   </table>
-  <p>Enter the node sequence (e.g., "2 3 4"):</p>
+  <p>Enter the node sequence that can be safely activated (e.g., "2 3 4"):</p>
   <input type="text" id="ans2" placeholder="Enter node sequence">
   <button onclick="checkStep2()">Submit</button>
   <p id="msg2"></p>
@@ -70,8 +68,13 @@
 <!-- Step 3 -->
 <div id="step3" class="step">
   <h2>Step 3: Calibrate Sensors</h2>
-  <p>At what temperature does water boil (°C)?</p>
-  <input type="number" id="ans3" placeholder="Enter temp in °C">
+  <p>
+    Each sensor module requires a reference voltage for calibration.<br>
+    The reference voltage is <b>half of the supply voltage</b>.<br>
+    Supply voltage = 10 V.<br>
+    What voltage should you input for calibration?
+  </p>
+  <input type="number" step="0.1" id="ans3" placeholder="Enter voltage in V">
   <button onclick="checkStep3()">Submit</button>
   <p id="msg3"></p>
 </div>
@@ -88,7 +91,7 @@
     <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
   </table>
   <p>Enter your 0/1 logic (Boiler, Turbine, Pump, Pipe):</p>
-  <input type="text" id="ans4" placeholder="e.g., 1100">
+  <input type="text" id="ans4" placeholder="e.g., 1011">
   <button onclick="checkStep4()">Submit</button>
   <p id="msg4"></p>
 </div>
@@ -102,15 +105,14 @@
 
 <script>
 let startTime, timerInterval;
-let step2Readings = {}; // Will store randomized readings
+let step2Readings = {};
 
-// Start timer
+// Timer
 window.onload = () => { 
   startTimer(); 
-  generateStep2(); // randomize Step2 readings
+  generateStep2(); 
 }
 
-// Timer functions
 function startTimer() {
   startTime = Date.now();
   timerInterval = setInterval(updateTimer, 1000);
@@ -123,7 +125,7 @@ function updateTimer() {
 }
 function stopTimer() { clearInterval(timerInterval); }
 
-// Show next step with transition
+// Show next step
 function showStep(nextId) {
   const steps = document.querySelectorAll('.step');
   steps.forEach(s => s.classList.remove('show'));
@@ -133,66 +135,19 @@ function showStep(nextId) {
 // Step 1
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="TURBINE") { 
+  if(val==="ACTUATOR") { 
     document.getElementById('msg1').innerText="Correct!"; 
     showStep('step2');
   } else { document.getElementById('msg1').innerText="Try again."; }
 }
 
-// Step 2 randomization and table generation
+// Step 2
 function generateStep2() {
   const nodes = [1,2,3,4];
   const table = document.getElementById('step2Table');
   nodes.forEach(n => {
-    let V = (Math.random()*0.8 + 4.3).toFixed(1); // 4.3V to 5.1V
-    let I = (Math.random()*0.6 + 0.7).toFixed(1); // 0.7A to 1.3A
+    let V = (Math.random()*0.8 + 4.3).toFixed(1);
+    let I = (Math.random()*0.6 + 0.7).toFixed(1);
     step2Readings[n] = {V: parseFloat(V), I: parseFloat(I)};
     let row = table.insertRow();
-    row.insertCell(0).innerText = n;
-    row.insertCell(1).innerText = V;
-    row.insertCell(2).innerText = I;
-  });
-}
-
-// Step 2 check with Voltage, Current, Power
-function checkStep2() {
-  let input = document.getElementById('ans2').value.trim();
-  let nodes = input.split(/[\s,-]+/);
-  const safeNodes = [];
-  for(let n=1; n<=4; n++){
-    let r = step2Readings[n];
-    let P = r.V * r.I;
-    if(r.V >=4.7 && r.V <=5.1 && r.I>=0.8 && r.I<=1.1 && P <=5){
-      safeNodes.push(n.toString());
-    }
-  }
-  if(nodes.join('') === safeNodes.join('')){
-    document.getElementById('msg2').innerText="Sensor nodes activated!";
-    showStep('step3');
-  } else {
-    document.getElementById('msg2').innerText="Incorrect. Check voltage, current, and power carefully.";
-  }
-}
-
-// Step 3
-function checkStep3() {
-  let val = document.getElementById('ans3').value.trim();
-  if(val==="100") { 
-    document.getElementById('msg3').innerText="Sensors calibrated!"; 
-    showStep('step4');
-  } else { document.getElementById('msg3').innerText="Wrong temperature."; }
-}
-
-// Step 4
-function checkStep4() {
-  let val = document.getElementById('ans4').value.trim();
-  if(val==="1011"){
-    document.getElementById('msg4').innerText="Correct code!";
-    showStep('step5');
-    stopTimer();
-    document.getElementById('totalTime').innerText = `Total time: ${document.getElementById("timer").textContent}`;
-  } else { document.getElementById('msg4').innerText="Incorrect. Try again."; }
-}
-</script>
-</body>
-</html>
+    row.insert
