@@ -76,7 +76,7 @@
             // Allow login → mark team as played
             db.ref("playedTeams/" + userId).set({ played: true, timestamp: Date.now() });
             localStorage.setItem("loggedInUser", userId);
-            window.location.href = "game.html";
+            window.location.href = "index.html";
           }
         });
       } else {
