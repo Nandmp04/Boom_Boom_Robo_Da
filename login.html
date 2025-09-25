@@ -20,33 +20,7 @@
     <button onclick="login()">Login</button>
     <div class="error" id="error"></div>
   </div>
-// Firebase App (core) SDK
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-<script>
-  const firebaseConfig = {
-
-  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
-
-  authDomain: "invente-f8a2d.firebaseapp.com",
-
-  projectId: "invente-f8a2d",
-
-  storageBucket: "invente-f8a2d.firebasestorage.app",
-
-  messagingSenderId: "168259467",
-
-  appId: "1:168259467:web:fc4cd31e3509587023c98e",
-
-  measurementId: "G-BXKJW5S9VE"
-
-};
-
-
-  firebase.initializeApp(firebaseConfig);
-  const database = firebase.database();
-</script>
   <script>
     const users = {
       "team01": "pass123",
@@ -62,6 +36,9 @@
     };
 
     function login() {
+      const userId = document.getElementById("userid").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("error");
       firebase.database().ref('users/' + userId).once('value')
     .then(snapshot => {
       const data = snapshot.val();
@@ -71,10 +48,14 @@
         // Mark as logged in
         firebase.database().ref('users/' + userId).update({ loggedIn: true });
 
+      if (users[userId] && users[userId] === password) {
         // Save in localStorage and proceed
         localStorage.setItem("loggedInUser", userId);
         window.location.href = "index.html";
+      } else {
+        errorDiv.textContent = "Invalid User ID or Password";
       }
+    }
     })
     .catch(err => {
       console.error(err);
@@ -82,6 +63,9 @@
     });
 }
 
+    if (localStorage.getItem("loggedInUser")) {
+      window.location.href = "index.html";
+    }
 // Auto redirect if already logged in
 if (localStorage.getItem("loggedInUser")) {
   window.location.href = "index.html";
