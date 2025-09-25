@@ -1,202 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Ravenbrook Plant Lockdown</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: #eee;
-      padding: 20px;
-    }
-    h1 { text-align: center; color: #0ff; }
-    .step {
-      border: 1px solid #444;
-      padding: 15px;
-      margin: 15px 0;
-      border-radius: 8px;
-      background: #1c1c1c;
-      display: none; /* locked until unlocked */
-    }
-    button {
-      padding: 8px 16px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 4px;
-      background: #0ff;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover { background: #0cc; }
-    .result { margin-top: 8px; font-weight: bold; }
-    table {
-      margin-top: 10px;
-      border-collapse: collapse;
-      width: 100%;
-      background: #222;
-    }
-    th, td {
-      border: 1px solid #555;
-      padding: 8px;
-      text-align: center;
-    }
-    th { background: #333; }
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; text-align: center; padding: 20px; }
+    .step { display: none; margin-top: 30px; }
+    input, button { padding: 10px; margin: 10px; }
+    table { margin: 20px auto; border-collapse: collapse; }
+    td, th { border: 1px solid #eee; padding: 8px 12px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <h1>⚡ Ravenbrook Plant Lockdown ⚡</h1>
+  <h1>⚡ Ravenbrook Plant Lockdown</h1>
+  <p>Solve each step in sequence to secure the plant.</p>
 
   <!-- Step 1 -->
   <div id="step1" class="step" style="display:block;">
     <h2>Step 1: Decrypt the Access Key</h2>
     <p>Scrambled code: <b>TURBNIE</b></p>
-    <input id="step1Input" placeholder="Your answer">
+    <input type="text" id="ans1" placeholder="Enter word">
     <button onclick="checkStep1()">Submit</button>
-    <div id="step1Result" class="result"></div>
+    <p id="msg1"></p>
   </div>
 
   <!-- Step 2 -->
   <div id="step2" class="step">
     <h2>Step 2: Restore Power Channels</h2>
     <p>Hint: Prime numbers stabilize the flow.</p>
-    <input id="step2Input" placeholder="Enter sequence (e.g. 2,3)">
+    <input type="text" id="ans2" placeholder="Enter breaker sequence (e.g., 2 3)">
     <button onclick="checkStep2()">Submit</button>
-    <div id="step2Result" class="result"></div>
+    <p id="msg2"></p>
   </div>
 
   <!-- Step 3 -->
   <div id="step3" class="step">
     <h2>Step 3: Calibrate Sensors</h2>
-    <p>At what temperature does water boil? (°C)</p>
-    <input id="step3Input" placeholder="Enter °C">
+    <p>At what temperature does water boil (°C)?</p>
+    <input type="number" id="ans3" placeholder="Enter temp in °C">
     <button onclick="checkStep3()">Submit</button>
-    <div id="step3Result" class="result"></div>
+    <p id="msg3"></p>
   </div>
 
   <!-- Step 4 -->
   <div id="step4" class="step">
     <h2>Step 4: Scan System</h2>
-    <button onclick="scanSystem()">Scan</button>
-    <div id="readings"></div>
-  </div>
-
-  <!-- Step 5 -->
-  <div id="step5" class="step">
-    <h2>Step 5: Apply Threshold Logic</h2>
-    <p>Enter 0 (Normal) or 1 (Fault) for each parameter:</p>
+    <p>Readings (Apply threshold logic yourself):</p>
     <table>
-      <tr><th>Parameter</th><th>Your Input (0/1)</th></tr>
-      <tr><td>Boiler Temperature</td><td><input id="boilerInput" size="3"></td></tr>
-      <tr><td>Turbine Current</td><td><input id="turbineInput" size="3"></td></tr>
-      <tr><td>Pump Vibration</td><td><input id="pumpInput" size="3"></td></tr>
-      <tr><td>Pipe Pressure</td><td><input id="pipeInput" size="3"></td></tr>
-    </table>
-    <button onclick="collectLogic()">Submit</button>
-    <div id="logicResult" class="result"></div>
-  </div>
-
-  <!-- Step 6 -->
-  <div id="step6" class="step">
-    <h2>Step 6: Final Code</h2>
-    <input id="step6Input" placeholder="Enter code">
-    <button onclick="checkFinal()">Submit</button>
-    <div id="finalResult" class="result"></div>
-  </div>
-
-<script>
-let currentStep = 1;
-let generatedCode = "";
-
-// Step 1
-function checkStep1() {
-  const input = document.getElementById("step1Input").value.trim().toUpperCase();
-  if (input === "TURBINE") {
-    document.getElementById("step1Result").textContent = "✅ Correct! Subsystem unlocked.";
-    unlockStep(2);
-  } else {
-    document.getElementById("step1Result").textContent = "❌ Try again.";
-  }
-}
-
-// Step 2
-function checkStep2() {
-  if (currentStep < 2) return;
-  const seq = document.getElementById("step2Input").value.replace(/\s+/g,'');
-  if (seq === "2,3" || seq === "2->3" || seq === "23") {
-    document.getElementById("step2Result").textContent = "✅ Power Restored!";
-    unlockStep(3);
-  } else {
-    document.getElementById("step2Result").textContent = "❌ Wrong sequence.";
-  }
-}
-
-// Step 3
-function checkStep3() {
-  if (currentStep < 3) return;
-  const ans = document.getElementById("step3Input").value.trim();
-  if (ans === "100") {
-    document.getElementById("step3Result").textContent = "✅ Sensors calibrated.";
-    unlockStep(4);
-  } else {
-    document.getElementById("step3Result").textContent = "❌ Incorrect.";
-  }
-}
-
-// Step 4
-function scanSystem() {
-  if (currentStep < 4) return;
-  const readingsTable = `
-    <table>
-      <tr><th>Parameter</th><th>Reading</th><th>Threshold</th></tr>
-      <tr><td>Boiler Temperature</td><td>92 °C</td><td>≤ 80 °C</td></tr>
+      <tr><th>Sensor</th><th>Reading</th><th>Threshold</th></tr>
+      <tr><td>Boiler Temp</td><td>92 °C</td><td>≤ 80 °C</td></tr>
       <tr><td>Turbine Current</td><td>7 A</td><td>≤ 10 A</td></tr>
       <tr><td>Pump Vibration</td><td>8 g</td><td>≤ 5 g</td></tr>
       <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
     </table>
-    <p><i>Now decide: enter 0 for Normal, 1 for Fault in the next step.</i></p>
-  `;
-  document.getElementById("readings").innerHTML = readingsTable;
-  unlockStep(5);
-}
+    <p>Enter your logic results (0 or 1 for each sensor):</p>
+    <input type="text" id="ans4" placeholder="e.g., 1011">
+    <button onclick="checkStep4()">Submit</button>
+    <p id="msg4"></p>
+  </div>
 
-// Step 5 – Students enter 0/1 manually
-function collectLogic() {
-  if (currentStep < 5) return;
-  const b = document.getElementById("boilerInput").value.trim();
-  const t = document.getElementById("turbineInput").value.trim();
-  const p = document.getElementById("pumpInput").value.trim();
-  const pi = document.getElementById("pipeInput").value.trim();
+  <!-- Step 5 -->
+  <div id="step5" class="step">
+    <h2>System Secured ✅</h2>
+    <p><b>Containment initiated. Plant secure. Control pack unlocked.</b></p>
+  </div>
 
-  if (![b,t,p,pi].every(v => v==="0" || v==="1")) {
-    document.getElementById("logicResult").textContent = "⚠️ Enter only 0 or 1 for each.";
-    return;
-  }
+  <script>
+    function checkStep1() {
+      let val = document.getElementById('ans1').value.trim().toUpperCase();
+      if(val === "TURBINE") {
+        document.getElementById('msg1').innerText = "✔ Correct. Subsystem unlocked.";
+        document.getElementById('step1').style.display="none";
+        document.getElementById('step2').style.display="block";
+      } else {
+        document.getElementById('msg1').innerText = "❌ Try again.";
+      }
+    }
 
-  generatedCode = b + t + p + pi;
-  document.getElementById("logicResult").textContent = `You deduced the code: ${generatedCode}`;
-  unlockStep(6);
-}
+    function checkStep2() {
+      let val = document.getElementById('ans2').value.trim();
+      if(val === "2 3" || val === "2,3" || val === "2-3") {
+        document.getElementById('msg2').innerText = "✔ Power restored.";
+        document.getElementById('step2').style.display="none";
+        document.getElementById('step3').style.display="block";
+      } else {
+        document.getElementById('msg2').innerText = "❌ Incorrect sequence.";
+      }
+    }
 
-// Step 6
-function checkFinal() {
-  if (currentStep < 6) return;
-  const input = document.getElementById("step6Input").value.trim();
-  if (input === generatedCode) {
-    document.getElementById("finalResult").textContent = "✅ Containment initiated. Plant secure. Control pack unlocked.";
-    speechSynthesis.speak(new SpeechSynthesisUtterance("Containment initiated. Plant secure. Control pack unlocked."));
-  } else {
-    document.getElementById("finalResult").textContent = "❌ Wrong code.";
-  }
-}
+    function checkStep3() {
+      let val = document.getElementById('ans3').value.trim();
+      if(val === "100") {
+        document.getElementById('msg3').innerText = "✔ Sensors calibrated.";
+        document.getElementById('step3').style.display="none";
+        document.getElementById('step4').style.display="block";
+      } else {
+        document.getElementById('msg3').innerText = "❌ Wrong temperature.";
+      }
+    }
 
-// Unlocking utility
-function unlockStep(n) {
-  if (n === currentStep + 1) {
-    currentStep = n;
-    document.getElementById("step" + n).style.display = "block";
-  }
-}
-</script>
+    function checkStep4() {
+      let val = document.getElementById('ans4').value.trim();
+      if(val === "1011") {
+        document.getElementById('msg4').innerText = "✔ Correct code.";
+        document.getElementById('step4').style.display="none";
+        document.getElementById('step5').style.display="block";
+      } else {
+        document.getElementById('msg4').innerText = "❌ Incorrect code. Try again.";
+      }
+    }
+  </script>
 </body>
 </html>
