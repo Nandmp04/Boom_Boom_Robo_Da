@@ -1,67 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Leaderboard</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #0b132b; color: #fff; text-align: center; padding: 20px; }
-    table { margin: 20px auto; border-collapse: collapse; width: 50%; }
-    th, td { padding: 10px; border: 1px solid #fff; }
-    th { background: #5bc0be; color: #111; }
-    tr:nth-child(even) { background: #1c2541; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ravenbrook Plant Leaderboard</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0b132b; color: #fff; text-align: center; padding: 30px; }
+  h1 { margin-bottom: 20px; }
+  table { margin: 0 auto; border-collapse: collapse; width: 80%; max-width: 600px; background: #1c2541; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 12px; border-bottom: 1px solid #555; }
+  th { background: #5bc0be; color: #111; }
+  tr:nth-child(even) { background: #22283b; }
+</style>
 </head>
 <body>
-  <h1>Leaderboard</h1>
-  <table>
-    <thead>
-      <tr><th>Team</th><th>Time</th></tr>
-    </thead>
-    <tbody id="leaderboardBody"></tbody>
-  </table>
 
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"></script>
-  <script>
-    const firebaseConfig = {
+<h1>Leaderboard</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Team</th>
+      <th>Time</th>
+      <th>Completed At</th>
+    </tr>
+  </thead>
+  <tbody id="leaderboardBody">
+    <tr><td colspan="4">Loading...</td></tr>
+  </tbody>
+</table>
 
-  apiKey: "AIzaSyAA77uxZfatrCeEHAuVl3hlKNX_0tL1Ce4",
+<!-- Firebase App (core) SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<!-- Firebase Realtime Database SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-  authDomain: "invente-f8a2d.firebaseapp.com",
+<script>
+  const firebaseConfig = {
+    apiKey: "bla",
+    authDomain: "bla",
+    projectId: "bla",
+    storageBucket: "bla",
+    messagingSenderId: "bla",
+    appId: "bla",
+    measurementId: "bla"
+  };
 
-  projectId: "invente-f8a2d",
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
 
-  storageBucket: "invente-f8a2d.firebasestorage.app",
+  const leaderboardBody = document.getElementById("leaderboardBody");
 
-  messagingSenderId: "168259467",
+  function loadLeaderboard() {
+    database.ref('users').once('value').then(snapshot => {
+      const users = snapshot.val();
+      if (!users) {
+        leaderboardBody.innerHTML = '<tr><td colspan="4">No data yet.</td></tr>';
+        return;
+      }
 
-  appId: "1:168259467:web:fc4cd31e3509587023c98e",
+      // Convert object to array and sort by time (HH:MM)
+      const leaderboard = Object.entries(users).map(([userId, data]) => {
+        // Convert time string "mm:ss" to total seconds for sorting
+        const parts = data.time.split(':');
+        const seconds = parseInt(parts[0])*60 + parseInt(parts[1]);
+        return { userId, time: data.time, timestamp: data.timestamp, totalSeconds: seconds };
+      }).sort((a,b) => a.totalSeconds - b.totalSeconds);
 
-  measurementId: "G-BXKJW5S9VE"
-
-};
-
-    firebase.initializeApp(firebaseConfig);
-
-    const leaderboardBody = document.getElementById('leaderboardBody');
-
-    firebase.database().ref('leaderboard').on('value', snapshot => {
-      const data = snapshot.val();
-      if(!data) return;
-
-      // Convert to array and sort by time (mm:ss to seconds)
-      const leaderboardArr = Object.entries(data).map(([team, info]) => {
-        const [m, s] = info.time.split(':').map(Number);
-        return { team, time: info.time, seconds: m*60 + s };
-      }).sort((a,b) => a.seconds - b.seconds);
-
+      // Render rows
       leaderboardBody.innerHTML = '';
-      leaderboardArr.forEach(item => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${item.team}</td><td>${item.time}</td>`;
-        leaderboardBody.appendChild(tr);
+      leaderboard.forEach((u, idx) => {
+        const date = new Date(u.timestamp);
+        leaderboardBody.innerHTML += `
+          <tr>
+            <td>${idx+1}</td>
+            <td>${u.userId}</td>
+            <td>${u.time}</td>
+            <td>${date.toLocaleString()}</td>
+          </tr>
+        `;
       });
+    }).catch(err => {
+      leaderboardBody.innerHTML = '<tr><td colspan="4">Error loading leaderboard.</td></tr>';
+      console.error(err);
     });
-  </script>
+  }
+
+  window.onload = loadLeaderboard;
+</script>
+
 </body>
 </html>
