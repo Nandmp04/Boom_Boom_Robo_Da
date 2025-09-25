@@ -58,11 +58,12 @@
 <!-- Step 1 -->
 <div id="step1" class="step show">
   <h2>Step 1: Decrypt the Access Key</h2>
-  <p>Scrambled code: <b>TURBNIE</b></p>
+  <p>Scrambled code: <b>TUAACTOR</b></p>
   <input type="text" id="ans1" placeholder="Enter word">
   <button onclick="checkStep1()">Submit</button>
   <p id="msg1"></p>
 </div>
+
 
 <!-- Step 2 -->
 <div id="step2" class="step">
@@ -150,11 +151,12 @@ function showStep(nextId) {
 
 function checkStep1() {
   let val = document.getElementById('ans1').value.trim().toUpperCase();
-  if(val==="TURBINE") { 
+  if(val==="ACTUATOR") { 
     document.getElementById('msg1').innerText="Correct!"; 
     showStep('step2');
   } else { document.getElementById('msg1').innerText="Try again."; }
 }
+
 
 function checkStep2() {
   let val = document.getElementById('ans2').value.trim().toUpperCase();
