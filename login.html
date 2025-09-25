@@ -69,12 +69,12 @@
 
       if (users[userId] && users[userId] === password) {
         // Check if team already exists in playedTeams
-        db.ref("playedTeams/" + userId).once("value", snapshot => {
+        db.ref("users/" + userId).once("value", snapshot => {
           if (snapshot.exists()) {
             errorDiv.textContent = "You have already played!";
           } else {
             // Allow login → mark team as played
-            db.ref("playedTeams/" + userId).set({ played: true, timestamp: Date.now() });
+            db.ref("users/" + userId).set({ played: true, timestamp: Date.now() });
             localStorage.setItem("loggedInUser", userId);
             window.location.href = "index.html";
           }
