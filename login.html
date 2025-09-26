@@ -83,14 +83,14 @@
         errorDiv.textContent = "Invalid User ID or Password";
       }
     }
-
+    firebase.database().ref("users/" + userId).set({
+    startTime: Date.now(),
+    progress: "login"
     // If already logged in, send directly
     if (localStorage.getItem("loggedInUser")) {
       window.location.href = "index.html";
     }
-    firebase.database().ref("users/" + userId).set({
-    startTime: Date.now(),
-    progress: "login"
+    
 });
   </script>
 </body>
