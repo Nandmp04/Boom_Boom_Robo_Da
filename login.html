@@ -74,7 +74,7 @@
             errorDiv.textContent = "You have already played!";
           } else {
             // Allow login → mark team as played
-            db.ref("users/" + userId).set({ played: true, timestamp: Date.now() });
+            db.ref("users/" + userId).set({ played: true, timestamp: Date.now(),startTime: Date.now(), });
             localStorage.setItem("loggedInUser", userId);
             window.location.href = "index.html";
           }
@@ -83,9 +83,7 @@
         errorDiv.textContent = "Invalid User ID or Password";
       }
     }
-    firebase.database().ref("users/" + userId).set({
-    startTime: Date.now(),
-    progress: "login"
+    
     // If already logged in, send directly
     if (localStorage.getItem("loggedInUser")) {
       window.location.href = "index.html";
