@@ -79,7 +79,7 @@
     <tr><td>B</td><td>3.0</td><td>1.0</td></tr>
     <tr><td>C</td><td>2.5</td><td>2.0</td></tr>
   </table>
-  <p>Rule: A node is <b>safe</b> only if Voltage ≥ 3V <u>and</u> Power (V×I) ≤ 5W.</p>
+  <p>Rule: A node is <b>safe</b> only if Voltage ≥ 3V <u>and</u> Power ≤ 5W.</p>
   <p>Which nodes are safe? Enter them like: <b>A B</b></p>
   <input type="text" id="ans2" placeholder="Enter safe nodes">
   <button onclick="checkStep2()">Submit</button>
@@ -107,7 +107,7 @@
     <tr><td>Pipe Pressure</td><td>1.6 bar</td><td>≥ 2 bar</td></tr>
   </table>
   <p>Enter your 0/1 logic (Boiler, Actuator, Pump, Pipe):</p>
-  <input type="text" id="ans4" placeholder="e.g., 1011">
+  <input type="text" id="ans4" placeholder="e.g., 0110">
   <button onclick="checkStep4()">Submit</button>
   <p id="msg4"></p>
 </div>
