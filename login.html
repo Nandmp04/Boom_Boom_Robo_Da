@@ -88,6 +88,10 @@
     if (localStorage.getItem("loggedInUser")) {
       window.location.href = "index.html";
     }
+    firebase.database().ref("users/" + userId).update({
+    startTime: Date.now(),
+    progress: "login"
+});
   </script>
 </body>
 </html>
